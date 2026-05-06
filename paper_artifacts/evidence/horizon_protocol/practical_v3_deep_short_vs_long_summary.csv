@@ -1,0 +1,9 @@
+dataset,short_horizon,short_best_baseline,short_mse,long_horizon,long_best_baseline,long_mse,baseline_winner_changed
+ETTh1,24,TimeFilter,0.3081907033920288,336,PatchTST,0.4584471881389618,true
+ETTh2,24,WPMixer,0.1666996777057647,336,TimeMixer,0.3727006018161773,true
+ETTm1,4,TimeFilter,0.066026821732521,96,WPMixer,0.294154942035675,true
+ETTm2,4,TimeFilter,0.0473450273275375,96,WPMixer,0.167934849858284,true
+Electricity,24,iTransformer,0.0917624980211258,336,TimeFilter,0.1658556461334228,true
+Weather,6,TimeFilter,0.0546039007604122,144,WPMixer,0.1682280749082565,true
+Exchange,1,TimeFilter,0.0034766995813697,20,WPMixer,0.0228993352502584,true
+Traffic,24,iTransformer,0.3115579783916473,336,iTransformer,0.3966294229030609,false

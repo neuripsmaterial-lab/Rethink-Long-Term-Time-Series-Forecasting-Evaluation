@@ -1,0 +1,13 @@
+dataset,scaling,winner_mae,winner_astrolabe_full,winner_proxy_utility_construct,winner_external_combined
+electricity,oracle_global,patchtst,patchtst,patchtst,ridge
+electricity,train_frozen,patchtst,patchtst,patchtst,ridge
+etth1,oracle_global,naive,dlinear,dlinear,dlinear
+etth1,train_frozen,naive,patchtst,dlinear,dlinear
+ettm1,oracle_global,naive,ridge,patchtst,ridge
+ettm1,train_frozen,naive,ridge,patchtst,patchtst
+exchange,oracle_global,dlinear,patchtst,patchtst,dlinear
+exchange,train_frozen,seasonal_naive,patchtst,patchtst,ridge
+traffic,oracle_global,ridge,patchtst,patchtst,dlinear
+traffic,train_frozen,ridge,ridge,ridge,dlinear
+weather,oracle_global,naive,dlinear,dlinear,dlinear
+weather,train_frozen,naive,dlinear,ridge,dlinear

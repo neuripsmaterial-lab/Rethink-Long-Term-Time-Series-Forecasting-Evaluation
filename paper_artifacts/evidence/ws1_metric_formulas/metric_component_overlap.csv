@@ -1,0 +1,9 @@
+component,legacy_point_score,astrolabe_min,astrolabe_full,proxy_utility_construct,note
+transformed_mae,1,1,1,0,direct component
+transformed_rmse,1,1,1,0,direct component
+transformed_mase,1,0,1,0,direct component
+transformed_correlation,0,1,1,0,direct component
+trend_direction_acc,0,1,1,1,direct component
+peak_f1,0,0,1,1,direct component
+volatility_similarity,0,0,1,1,direct component
+external_downstream_task_signal,0,0,0,0,not present in current package

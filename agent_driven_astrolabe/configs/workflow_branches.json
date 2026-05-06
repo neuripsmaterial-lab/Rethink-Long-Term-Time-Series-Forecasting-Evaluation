@@ -1,0 +1,84 @@
+{
+  "name": "astrolabe_evaluation_layer_branches",
+  "description": "Branch matrix for the ASTROLABE evaluation-layer protocol.",
+  "axes": {
+    "driver": {
+      "human_led": {
+        "label": "Human-led",
+        "meaning": "A human author writes or edits the task card and directly runs deterministic checks."
+      },
+      "agent_assisted": {
+        "label": "Agent-assisted",
+        "meaning": "An agent drafts task cards, checks schemas, or drafts summaries, with human confirmation before any claim is fixed."
+      }
+    },
+    "execution_depth": {
+      "model_free": {
+        "label": "Model-free",
+        "meaning": "Use fixed prediction CSVs, released source tables, or compact examples; no model training or model API call is required."
+      },
+      "model_including": {
+        "label": "Model-including",
+        "meaning": "Train, fine-tune, or call forecasting models before applying the same deterministic evaluation checks."
+      }
+    }
+  },
+  "branches": [
+    {
+      "id": "human_model_free",
+      "driver": "human_led",
+      "execution_depth": "model_free",
+      "review_default": true,
+      "purpose": "Fast reviewer path for checking metric definitions, source-table claims, and fixed prediction examples.",
+      "human_gate": "Human selects or confirms task cards and accepts the fixed prediction/source-table inputs.",
+      "agent_role": "none required",
+      "entrypoints": [
+        "python scripts/run_smoke_tests.py",
+        "astrolabe-audit score --predictions examples/predictions_clean.csv --history examples/train_history.csv --output reproduced_outputs/example_score --label clean_example",
+        "python scripts/rebuild_claim_tables.py --artifact-root paper_artifacts --output reproduced_outputs/claim_tables"
+      ],
+      "claim_boundary": "May support metric, ranking, and source-table claim checking, but not claims about retraining stability beyond the included outputs."
+    },
+    {
+      "id": "human_model_including",
+      "driver": "human_led",
+      "execution_depth": "model_including",
+      "review_default": false,
+      "purpose": "Full rerun path where a human controls dataset placement, model execution, and resource choices.",
+      "human_gate": "Human supplies raw public datasets, selects models/losses/seeds, and reviews failed or missing cells.",
+      "agent_role": "none required",
+      "entrypoints": [
+        "python scripts/run_real_supervised_panel.py --model ridge --dataset weather --data-root data/raw --epochs 12 --output reproduced_outputs/real_weather_ridge",
+        "python scripts/run_loss_panel.py --panel real --backbone dlinear --task weather --data-root data/raw --epochs 12 --loss mse --output reproduced_outputs/loss_weather_dlinear_mse"
+      ],
+      "claim_boundary": "May support reproduction of model-including empirical cells when required raw data and optional dependencies are available."
+    },
+    {
+      "id": "agent_model_free",
+      "driver": "agent_assisted",
+      "execution_depth": "model_free",
+      "review_default": false,
+      "purpose": "Agent-assisted protocol run over fixed task cards, predictions, and manifests.",
+      "human_gate": "Human confirms the task card and claim boundary before deterministic scoring and report rendering.",
+      "agent_role": "Draft task cards, check schemas, run deterministic scripts, and summarize disagreements.",
+      "entrypoints": [
+        "python agent_driven_astrolabe/scripts/run_all.py"
+      ],
+      "claim_boundary": "May support workflow and reporting claims for fixed inputs; score computation and winner selection remain deterministic code paths."
+    },
+    {
+      "id": "agent_model_including",
+      "driver": "agent_assisted",
+      "execution_depth": "model_including",
+      "review_default": false,
+      "purpose": "Agent-coordinated full evaluation where the agent prepares run matrices and monitors model-producing jobs.",
+      "human_gate": "Human confirms task cards, model scope, resource budget, and any rerun or exclusion decision.",
+      "agent_role": "Draft run matrices, launch or monitor model-producing scripts under human-approved scope, validate outputs, and render summaries.",
+      "entrypoints": [
+        "python agent_driven_astrolabe/scripts/build_run_matrix.py --task-cards agent_driven_astrolabe/examples/task_cards --out reproduced_outputs/agent_workflow_demo/run_matrix.csv",
+        "python scripts/run_real_supervised_panel.py --model ridge --dataset weather --data-root data/raw --epochs 12 --output reproduced_outputs/real_weather_ridge"
+      ],
+      "claim_boundary": "May support full protocol execution, but model training/calling is still separated from deterministic evaluation and must be bounded by the confirmed run matrix."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+dataset,short_horizon,short_best_baseline,short_mse,long_horizon,long_best_baseline,long_mse,baseline_winner_changed
+ETTh1,96,TimeMixer,0.375,720,TimeMixer,0.498,false
+ETTh2,96,TimeMixer,0.289,720,TimeMixer,0.412,false
+ETTm1,96,TimeMixer,0.32,720,TimeMixer,0.454,false
+ETTm2,96,TimeMixer,0.175,720,TimeMixer,0.391,false
+Electricity,96,iTransformer,0.148,720,TimesNet,0.22,true
+Weather,96,TimeMixer,0.163,720,TimeMixer,0.339,false
+Exchange,96,iTransformer,0.086,720,DLinear,0.839,true
+Traffic,96,iTransformer,0.395,720,iTransformer,0.467,false

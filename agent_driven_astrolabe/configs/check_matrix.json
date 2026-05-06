@@ -1,0 +1,51 @@
+{
+  "evaluation_checks": [
+    {
+      "id": "horizon_alignment",
+      "owner": "human_plus_agent",
+      "script": "scripts/validate_task_cards.py",
+      "hard_gate": true,
+      "question": "Does the forecast horizon match a real decision need?"
+    },
+    {
+      "id": "metric_view_stability",
+      "owner": "deterministic_script",
+      "script": "scripts/check_metric_view_stability.py",
+      "hard_gate": false,
+      "question": "Do model rankings change across metric views?"
+    },
+    {
+      "id": "protocol_sensitivity",
+      "owner": "deterministic_scripts",
+      "script": "scripts/compare_normalization.py and scripts/compare_loss_sensitivity.py",
+      "hard_gate": false,
+      "question": "Do normalization or training loss choices change conclusions?"
+    },
+    {
+      "id": "model_scope",
+      "owner": "deterministic_script",
+      "script": "scripts/check_model_scope.py",
+      "hard_gate": false,
+      "question": "Are claims bounded by the model panel that actually ran?"
+    }
+  ],
+  "claim_rules": [
+    {
+      "condition": "metric_view_winners_disagree",
+      "claim": "Report ranking disagreement directly; avoid a single-winner summary."
+    },
+    {
+      "condition": "normalization_sensitive",
+      "claim": "State the normalization regime in any performance claim."
+    },
+    {
+      "condition": "loss_sensitive",
+      "claim": "Describe the result as fixed-backbone loss sensitivity."
+    },
+    {
+      "condition": "missing_optional_modern_models",
+      "claim": "Use bounded modern-slice language, not a broad model leaderboard claim."
+    }
+  ]
+}
+

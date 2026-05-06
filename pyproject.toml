@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astrolabe-audit-artifact"
+version = "0.1.0"
+description = "Anonymous ASTROLABE audit pipeline artifact for long-horizon forecasting evaluation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+]
+
+[project.optional-dependencies]
+experiment = [
+  "scikit-learn>=1.5",
+  "torch>=2.1",
+  "matplotlib>=3.8",
+  "seaborn>=0.13",
+  "pyyaml>=6.0",
+]
+modern = [
+  "timesfm>=1.2.0",
+  "chronos-forecasting>=1.5.0",
+  "huggingface-hub>=0.24",
+]
+dev = ["pytest>=7.4,<9"]
+
+[project.scripts]
+astrolabe-audit = "astrolabe_audit.cli:audit_predictions_main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["astrolabe_audit*", "audit_loss_bench*"]

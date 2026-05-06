@@ -1,0 +1,3 @@
+model,predictions,history
+clean,predictions_clean.csv,train_history.csv
+lagged,predictions_lagged.csv,train_history.csv

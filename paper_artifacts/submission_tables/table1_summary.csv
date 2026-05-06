@@ -1,0 +1,5 @@
+view,winner_matches_proxy_construct,winner_disagrees_with_MAE,mean_rank_corr_with_proxy_construct,mean_abs_rank_diff_to_proxy_construct
+MAE,3,0,0.167,1.367
+legacy_point_score,3,2,0.183,1.367
+ASTROLABE-Min,5,11,0.717,0.767
+ASTROLABE-Full,8,9,0.75,0.6

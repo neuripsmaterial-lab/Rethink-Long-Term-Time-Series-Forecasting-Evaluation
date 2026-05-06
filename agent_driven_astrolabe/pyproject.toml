@@ -1,0 +1,10 @@
+[project]
+name = "agent-driven-astrolabe"
+version = "0.1.0"
+description = "Reusable ASTROLABE-style agent workflow for LTSF evaluation checks."
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.agent_driven_astrolabe]
+default_config = "configs/protocol.json"
+

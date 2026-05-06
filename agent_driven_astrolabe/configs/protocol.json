@@ -1,0 +1,76 @@
+{
+  "name": "agent_driven_astrolabe_default",
+  "description": "Default ASTROLABE-style deterministic checks for agent-driven LTSF evaluation.",
+  "metric_views": {
+    "lower_is_better": ["mae", "rmse", "mase"],
+    "higher_is_better": [
+      "pearson_r",
+      "trend_direction_acc",
+      "peak_f1",
+      "volatility_similarity",
+      "legacy_point_score",
+      "proxy_utility_score",
+      "astrolabe_min",
+      "astrolabe_full"
+    ],
+    "headline_view": "astrolabe_full",
+    "anchor_view": "mae",
+    "peak_quantile": 0.8,
+    "requires_mase_denom": true
+  },
+  "grouping": {
+    "run_key": [
+      "task_id",
+      "dataset",
+      "horizon",
+      "context_length",
+      "model",
+      "normalization",
+      "loss",
+      "seed"
+    ],
+    "metric_view_group": [
+      "task_id",
+      "dataset",
+      "horizon",
+      "normalization",
+      "seed"
+    ],
+    "normalization_group": [
+      "task_id",
+      "dataset",
+      "horizon",
+      "model",
+      "loss",
+      "seed"
+    ],
+    "loss_group": [
+      "task_id",
+      "dataset",
+      "horizon",
+      "model",
+      "normalization"
+    ],
+    "model_scope_group": ["task_id", "dataset", "horizon"]
+  },
+  "normalization": {
+    "base": "train_frozen",
+    "alternate": "oracle_global",
+    "sensitive_astrolabe_full_abs_delta": 0.05,
+    "sensitive_mae_relative_delta": 0.1
+  },
+  "loss": {
+    "reference": "mse",
+    "material_astrolabe_full_delta": 0.03,
+    "material_mae_relative_delta": 0.05
+  },
+  "model_scope": {
+    "required_baselines": ["naive", "seasonal_naive"],
+    "required_core_models": ["dlinear"],
+    "optional_modern_models": ["timesfm"],
+    "complete_status_values": ["complete", "completed", "done", "ok"]
+  },
+  "report": {
+    "max_rows_per_section": 8
+  }
+}

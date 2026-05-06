@@ -1,0 +1,47 @@
+{
+  "task_id": "weather_peak_ops",
+  "owner": "example_owner",
+  "decision_context": "Allocate inspection and staffing capacity before high-volatility weather periods.",
+  "target_variable": "hourly weather target series",
+  "action_triggered_by_forecast": "Schedule a capacity review and alert operators when the forecast suggests an elevated peak window.",
+  "horizon": {
+    "steps": 4,
+    "unit": "hours",
+    "real_need": "Operators need several hours of notice to change staffing and inspection plans before peak conditions arrive.",
+    "why_not_shorter": "A one-hour horizon leaves too little time to move staff or prepare the intervention.",
+    "why_not_longer": "A horizon far beyond the next shift is less actionable because staffing and weather uncertainty both change."
+  },
+  "data": {
+    "dataset": "weather",
+    "granularity": "hourly",
+    "context_length": 8,
+    "split_policy": "fixed historical train segment, chronological test windows"
+  },
+  "utility": {
+    "primary_failure_modes": ["missed peak", "wrong trend direction", "excessive smoothing"],
+    "peak_quantile": 0.8,
+    "relevant_metrics": ["mae", "trend_direction_acc", "peak_f1", "astrolabe_full"]
+  },
+  "protocol": {
+    "normalizations": ["train_frozen", "oracle_global"],
+    "run_matrix": [
+      {"model": "naive", "losses": ["none"]},
+      {"model": "seasonal_naive", "losses": ["none"]},
+      {"model": "dlinear", "losses": ["mse", "mae"]}
+    ],
+    "seeds": [0]
+  },
+  "acceptance_criteria": [
+    "Task card validates with zero hard failures.",
+    "Metric-view stability is reported even when winners disagree.",
+    "Normalization and loss checks are included in the final report."
+  ],
+  "human_confirmation": {
+    "status": "confirmed",
+    "reviewer_role": "artifact_reviewer",
+    "confirmed_date": "2026-05-07",
+    "locked_config_hash": "example-fixed-inputs-v1",
+    "notes": "Toy card confirmed for workflow validation only."
+  },
+  "claim_boundary": "This example supports workflow validation only; it is not evidence of real model quality."
+}

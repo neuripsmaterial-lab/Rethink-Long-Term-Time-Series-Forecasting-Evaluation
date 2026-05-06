@@ -1,0 +1,10 @@
+task_id,dataset,horizon,model,normalization,loss,seed,status
+weather_peak_ops,weather,4,naive,train_frozen,none,0,complete
+weather_peak_ops,weather,4,seasonal_naive,train_frozen,none,0,complete
+weather_peak_ops,weather,4,dlinear,train_frozen,mse,0,complete
+weather_peak_ops,weather,4,dlinear,train_frozen,mae,0,complete
+weather_peak_ops,weather,4,naive,oracle_global,none,0,complete
+weather_peak_ops,weather,4,seasonal_naive,oracle_global,none,0,complete
+weather_peak_ops,weather,4,dlinear,oracle_global,mse,0,complete
+weather_peak_ops,weather,4,dlinear,oracle_global,mae,0,complete
+

@@ -1,0 +1,97 @@
+protocol_version: practical_horizon_dataset_specific_lookback_v3
+datasets:
+- dataset: ETTh1
+  freq: 1h
+  unit: hours
+  lookback: 336
+  label_len: 48
+  horizons:
+  - 24
+  - 48
+  - 168
+  - 336
+  rationale: Hourly transformer monitoring supports day-scale and week-scale operational
+    horizons.
+- dataset: ETTh2
+  freq: 1h
+  unit: hours
+  lookback: 336
+  label_len: 48
+  horizons:
+  - 24
+  - 48
+  - 168
+  - 336
+  rationale: Hourly transformer monitoring supports day-scale and week-scale operational
+    horizons.
+- dataset: ETTm1
+  freq: 15min
+  unit: minutes
+  lookback: 192
+  label_len: 48
+  horizons:
+  - 4
+  - 16
+  - 32
+  - 96
+  rationale: 15-minute monitoring is more meaningful at 1h, 4h, 8h, and 24h decision
+    scales.
+- dataset: ETTm2
+  freq: 15min
+  unit: minutes
+  lookback: 192
+  label_len: 48
+  horizons:
+  - 4
+  - 16
+  - 32
+  - 96
+  rationale: 15-minute monitoring is more meaningful at 1h, 4h, 8h, and 24h decision
+    scales.
+- dataset: Electricity
+  freq: 1h
+  unit: hours
+  lookback: 336
+  label_len: 48
+  horizons:
+  - 24
+  - 48
+  - 168
+  - 336
+  rationale: Load planning is typically meaningful over daily and weekly lead times.
+- dataset: Weather
+  freq: 10min
+  unit: minutes
+  lookback: 288
+  label_len: 48
+  horizons:
+  - 6
+  - 36
+  - 72
+  - 144
+  rationale: 10-minute meteorology is naturally evaluated at 1h, 6h, 12h, and 24h
+    horizons.
+- dataset: Exchange
+  freq: 1d
+  unit: trading_days
+  lookback: 120
+  label_len: 30
+  horizons:
+  - 1
+  - 5
+  - 10
+  - 20
+  rationale: Exchange-rate decisions are naturally interpreted at 1-day, 1-week, 2-week,
+    and 1-month horizons.
+- dataset: Traffic
+  freq: 1h
+  unit: hours
+  lookback: 336
+  label_len: 48
+  horizons:
+  - 24
+  - 48
+  - 168
+  - 336
+  rationale: Hourly Bay Area occupancy forecasting is operationally relevant at daily
+    to biweekly scales.

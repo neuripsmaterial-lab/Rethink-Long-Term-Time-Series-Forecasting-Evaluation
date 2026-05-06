@@ -1,0 +1,53 @@
+project: agent_driven_astrolabe_example
+description: Lightweight deterministic ASTROLABE audit scripts for agent-produced artifacts.
+
+task_card_globs: []
+
+prediction_schema:
+  cell_columns:
+    - dataset
+    - scaling
+    - horizon
+  model_column: model
+  truth_column: y_true
+  prediction_column: y_pred
+
+metric_views:
+  baseline_view: mae
+  views:
+    - mae
+    - rmse
+    - legacy_point_score
+    - astrolabe_min
+    - astrolabe_full
+
+normalization:
+  key_columns:
+    - dataset
+    - model
+    - horizon
+  default_left_label: train_frozen
+  default_right_label: oracle_global
+
+loss_audit:
+  group_columns:
+    - dataset
+    - model
+  loss_column: loss
+  baseline_loss: mse
+  metrics:
+    - column: mae_mean
+      direction: lower
+    - column: rmse_mean
+      direction: lower
+    - column: proxy_utility_mean
+      direction: higher
+    - column: astrolabe_full_mean
+      direction: higher
+
+outputs:
+  root: reproduced_outputs/agent_workflow_example
+  stability_dir: metric_view_stability
+  normalization_dir: normalization_comparison
+  loss_dir: loss_comparison
+  summary_file: summary.md
