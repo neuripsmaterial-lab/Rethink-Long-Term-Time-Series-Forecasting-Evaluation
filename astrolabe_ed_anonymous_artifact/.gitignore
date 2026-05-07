@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+reproduced_outputs/
+agent_driven_astrolabe/artifacts/
+agent_driven_astrolabe/outputs/
+agent_driven_astrolabe/examples/outputs/
+*.egg-info/
+.DS_Store

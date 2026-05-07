@@ -1,0 +1,37 @@
+compact_panel:
+  etth1:
+    frequency: hourly
+    horizon: 24
+    seasonality: 24
+    target_column: OT
+    target_column_policy: explicit_or_configured_target_else_warn_last_numeric
+  ettm1:
+    frequency: 15min
+    horizon: 24
+    seasonality: 24
+    target_column: OT
+    target_column_policy: explicit_or_configured_target_else_warn_last_numeric
+  weather:
+    frequency: 10min
+    horizon: 24
+    seasonality: 24
+    target_column: OT
+    target_column_policy: explicit_or_configured_target_else_warn_last_numeric
+  electricity:
+    frequency: hourly
+    horizon: 24
+    seasonality: 24
+    target_column: OT
+    target_column_policy: explicit_or_configured_target_else_warn_last_numeric
+  traffic:
+    frequency: hourly
+    horizon: 24
+    seasonality: 24
+    target_column: OT
+    target_column_policy: explicit_or_configured_target_else_warn_last_numeric
+  exchange:
+    frequency: daily
+    horizon: 12
+    seasonality: 7
+    target_column: OT
+    target_column_policy: explicit_or_configured_target_else_warn_last_numeric

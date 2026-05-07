@@ -1,0 +1,339 @@
+{
+  "float_abs_tolerance": 1e-12,
+  "horizon_protocol": {
+    "benchmark_grid_96_to_720": {
+      "source_file": "paper_artifacts/evidence/horizon_protocol/legacy_common_deep_short_vs_long_summary.csv",
+      "n_datasets": 8,
+      "winner_changed": 2,
+      "winner_unchanged": 6,
+      "changed_datasets": [
+        "Electricity",
+        "Exchange"
+      ]
+    },
+    "task_grounded_practical": {
+      "source_file": "paper_artifacts/evidence/horizon_protocol/practical_v3_deep_short_vs_long_summary.csv",
+      "n_datasets": 8,
+      "winner_changed": 7,
+      "winner_unchanged": 1,
+      "changed_datasets": [
+        "ETTh1",
+        "ETTh2",
+        "ETTm1",
+        "ETTm2",
+        "Electricity",
+        "Weather",
+        "Exchange"
+      ]
+    },
+    "practical_protocol_datasets": [
+      "ETTh1",
+      "ETTh2",
+      "ETTm1",
+      "ETTm2",
+      "Electricity",
+      "Weather",
+      "Exchange",
+      "Traffic"
+    ]
+  },
+  "metric_disagreement": {
+    "oracle_global_cells": {
+      "n_cells": 6,
+      "mae_astrolabe_full_disagreements": 5,
+      "disagreement_datasets": [
+        "etth1",
+        "ettm1",
+        "exchange",
+        "traffic",
+        "weather"
+      ]
+    },
+    "all_dataset_scaling_cells": {
+      "n_cells": 12,
+      "mae_astrolabe_full_disagreements": 9,
+      "disagreement_cells": [
+        {
+          "dataset": "etth1",
+          "scaling": "oracle_global",
+          "winner_astrolabe": "dlinear",
+          "winner_mae": "naive"
+        },
+        {
+          "dataset": "etth1",
+          "scaling": "train_frozen",
+          "winner_astrolabe": "patchtst",
+          "winner_mae": "naive"
+        },
+        {
+          "dataset": "ettm1",
+          "scaling": "oracle_global",
+          "winner_astrolabe": "ridge",
+          "winner_mae": "naive"
+        },
+        {
+          "dataset": "ettm1",
+          "scaling": "train_frozen",
+          "winner_astrolabe": "ridge",
+          "winner_mae": "naive"
+        },
+        {
+          "dataset": "exchange",
+          "scaling": "oracle_global",
+          "winner_astrolabe": "patchtst",
+          "winner_mae": "dlinear"
+        },
+        {
+          "dataset": "exchange",
+          "scaling": "train_frozen",
+          "winner_astrolabe": "patchtst",
+          "winner_mae": "seasonal_naive"
+        },
+        {
+          "dataset": "traffic",
+          "scaling": "oracle_global",
+          "winner_astrolabe": "patchtst",
+          "winner_mae": "ridge"
+        },
+        {
+          "dataset": "weather",
+          "scaling": "oracle_global",
+          "winner_astrolabe": "dlinear",
+          "winner_mae": "naive"
+        },
+        {
+          "dataset": "weather",
+          "scaling": "train_frozen",
+          "winner_astrolabe": "dlinear",
+          "winner_mae": "naive"
+        }
+      ]
+    }
+  },
+  "normalization_top": {
+    "source_file": "paper_artifacts/source_tables/05_normalization_sensitivity.csv",
+    "sort_by": "abs_astrolabe_full_delta",
+    "descending": true,
+    "top_n": 5,
+    "columns": [
+      "dataset",
+      "model",
+      "horizon",
+      "mae_train_frozen",
+      "mae_oracle_global",
+      "mae_delta",
+      "legacy_point_score_train_frozen",
+      "legacy_point_score_oracle_global",
+      "legacy_point_score_delta",
+      "proxy_utility_score_train_frozen",
+      "proxy_utility_score_oracle_global",
+      "proxy_utility_score_delta",
+      "astrolabe_full_train_frozen",
+      "astrolabe_full_oracle_global",
+      "astrolabe_full_delta",
+      "abs_astrolabe_full_delta"
+    ],
+    "rows": [
+      {
+        "dataset": "traffic",
+        "model": "patchtst",
+        "horizon": 24,
+        "mae_train_frozen": 0.0063772817197938,
+        "mae_oracle_global": 0.0044290463234235,
+        "mae_delta": -0.0019482353963703,
+        "legacy_point_score_train_frozen": 0.8098918508222409,
+        "legacy_point_score_oracle_global": 0.8414682150594106,
+        "legacy_point_score_delta": 0.0315763642371696,
+        "proxy_utility_score_train_frozen": 0.7804142371424866,
+        "proxy_utility_score_oracle_global": 0.8632197837302922,
+        "proxy_utility_score_delta": 0.0828055465878055,
+        "astrolabe_full_train_frozen": 0.8212974538607059,
+        "astrolabe_full_oracle_global": 0.8716249983691104,
+        "astrolabe_full_delta": 0.0503275445084046,
+        "abs_astrolabe_full_delta": 0.0503275445084046
+      },
+      {
+        "dataset": "weather",
+        "model": "patchtst",
+        "horizon": 24,
+        "mae_train_frozen": 16.77151372273763,
+        "mae_oracle_global": 28.56799021402995,
+        "mae_delta": 11.79647649129232,
+        "legacy_point_score_train_frozen": 0.0734335854846857,
+        "legacy_point_score_oracle_global": 0.0449753196858904,
+        "legacy_point_score_delta": -0.0284582657987953,
+        "proxy_utility_score_train_frozen": 0.4127939114156247,
+        "proxy_utility_score_oracle_global": 0.3451026651974221,
+        "proxy_utility_score_delta": -0.0676912462182026,
+        "astrolabe_full_train_frozen": 0.2708872593913963,
+        "astrolabe_full_oracle_global": 0.2292072029922651,
+        "astrolabe_full_delta": -0.0416800563991311,
+        "abs_astrolabe_full_delta": 0.0416800563991311
+      },
+      {
+        "dataset": "exchange",
+        "model": "dlinear",
+        "horizon": 12,
+        "mae_train_frozen": 0.0067300287544886,
+        "mae_oracle_global": 0.0057605900133768,
+        "mae_delta": -0.0009694387411118,
+        "legacy_point_score_train_frozen": 0.7687106859202076,
+        "legacy_point_score_oracle_global": 0.7808694182222315,
+        "legacy_point_score_delta": 0.0121587323020239,
+        "proxy_utility_score_train_frozen": 0.5259583128116971,
+        "proxy_utility_score_oracle_global": 0.5769528001937082,
+        "proxy_utility_score_delta": 0.050994487382011,
+        "astrolabe_full_train_frozen": 0.6684614719298814,
+        "astrolabe_full_oracle_global": 0.6968427058409997,
+        "astrolabe_full_delta": 0.0283812339111183,
+        "abs_astrolabe_full_delta": 0.0283812339111183
+      },
+      {
+        "dataset": "ettm1",
+        "model": "patchtst",
+        "horizon": 24,
+        "mae_train_frozen": 0.7177444299062093,
+        "mae_oracle_global": 0.6759052832921346,
+        "mae_delta": -0.0418391466140747,
+        "legacy_point_score_train_frozen": 0.4638619599755718,
+        "legacy_point_score_oracle_global": 0.4797025045384892,
+        "legacy_point_score_delta": 0.0158405445629174,
+        "proxy_utility_score_train_frozen": 0.4544546387297368,
+        "proxy_utility_score_oracle_global": 0.4574487919376223,
+        "proxy_utility_score_delta": 0.0029941532078854,
+        "astrolabe_full_train_frozen": 0.4863036073009263,
+        "astrolabe_full_oracle_global": 0.4999527709795917,
+        "astrolabe_full_delta": 0.0136491636786653,
+        "abs_astrolabe_full_delta": 0.0136491636786653
+      },
+      {
+        "dataset": "etth1",
+        "model": "patchtst",
+        "horizon": 24,
+        "mae_train_frozen": 1.0224591692288716,
+        "mae_oracle_global": 0.983087122440338,
+        "mae_delta": -0.0393720467885335,
+        "legacy_point_score_train_frozen": 0.4311589993335049,
+        "legacy_point_score_oracle_global": 0.4394929926040278,
+        "legacy_point_score_delta": 0.0083339932705229,
+        "proxy_utility_score_train_frozen": 0.5454608424028319,
+        "proxy_utility_score_oracle_global": 0.5138356727949271,
+        "proxy_utility_score_delta": -0.0316251696079047,
+        "astrolabe_full_train_frozen": 0.5406543027780696,
+        "astrolabe_full_oracle_global": 0.531033388897379,
+        "astrolabe_full_delta": -0.0096209138806905,
+        "abs_astrolabe_full_delta": 0.0096209138806905
+      }
+    ]
+  },
+  "rank_disagreement": {
+    "source_file": "paper_artifacts/source_tables/10_rank_flip_matrix.csv",
+    "astrolabe_full_vs_pointwise": {
+      "mean_abs_rank_diff": 2.358331035750391,
+      "max_abs_rank_diff": 25.0
+    },
+    "pointwise_vs_proxy": {
+      "mean_abs_rank_diff": 4.778174110835401,
+      "max_abs_rank_diff": 28.0
+    }
+  },
+  "proxy_utility_correlations": {
+    "source_file": "paper_artifacts/source_tables/11_proxy_utility_correlations.csv",
+    "legacy_point_score": 0.3615267186595006,
+    "astrolabe_min": 0.7251323644013433,
+    "astrolabe_full": 0.8362020043110886
+  },
+  "loss_top_improvements": {
+    "source_file": "paper_artifacts/source_tables/08_loss_best_vs_mse.csv",
+    "sort_by": "delta_astrolabe_full_vs_mse",
+    "descending": true,
+    "minimum_delta_astrolabe_full_vs_mse": 0.0,
+    "top_n": 4,
+    "columns": [
+      "dataset",
+      "model",
+      "loss",
+      "mae_mean",
+      "proxy_utility_mean",
+      "astrolabe_full_mean",
+      "mse_mae_mean",
+      "mse_proxy_utility_mean",
+      "mse_astrolabe_full_mean",
+      "delta_mae_vs_mse",
+      "delta_proxy_utility_vs_mse",
+      "delta_astrolabe_full_vs_mse"
+    ],
+    "rows": [
+      {
+        "dataset": "weather",
+        "model": "patchtst",
+        "loss": "first_diff_mae",
+        "mae_mean": 3.1623429870605486,
+        "proxy_utility_mean": 0.6213312593789221,
+        "astrolabe_full_mean": 0.4758348104266163,
+        "mse_mae_mean": 32.03611325581869,
+        "mse_proxy_utility_mean": 0.3210859707690314,
+        "mse_astrolabe_full_mean": 0.2177465633700884,
+        "delta_mae_vs_mse": 28.873770268758143,
+        "delta_proxy_utility_vs_mse": 0.3002452886098907,
+        "delta_astrolabe_full_vs_mse": 0.2580882470565278
+      },
+      {
+        "dataset": "weather",
+        "model": "dlinear",
+        "loss": "hybrid_extreme_sensitive",
+        "mae_mean": 2.5666304779052744,
+        "proxy_utility_mean": 0.4876657089275027,
+        "astrolabe_full_mean": 0.4381316068684248,
+        "mse_mae_mean": 6.451156209309897,
+        "mse_proxy_utility_mean": 0.4532054494992709,
+        "mse_astrolabe_full_mean": 0.3385488712152697,
+        "delta_mae_vs_mse": 3.884525731404622,
+        "delta_proxy_utility_vs_mse": 0.0344602594282318,
+        "delta_astrolabe_full_vs_mse": 0.0995827356531551
+      },
+      {
+        "dataset": "ettm1",
+        "model": "patchtst",
+        "loss": "hybrid_balanced",
+        "mae_mean": 0.7646444837252299,
+        "proxy_utility_mean": 0.5008615655339593,
+        "astrolabe_full_mean": 0.5080905334446382,
+        "mse_mae_mean": 0.7219070514043172,
+        "mse_proxy_utility_mean": 0.4468809139247075,
+        "mse_astrolabe_full_mean": 0.4834921019359862,
+        "delta_mae_vs_mse": -0.0427374323209126,
+        "delta_proxy_utility_vs_mse": 0.0539806516092518,
+        "delta_astrolabe_full_vs_mse": 0.0245984315086519
+      },
+      {
+        "dataset": "exchange",
+        "model": "patchtst",
+        "loss": "mae",
+        "mae_mean": 0.0076067972525596,
+        "proxy_utility_mean": 0.5645892291707051,
+        "astrolabe_full_mean": 0.6714777556656222,
+        "mse_mae_mean": 0.0076449350735346,
+        "mse_proxy_utility_mean": 0.5474742273823657,
+        "mse_astrolabe_full_mean": 0.6613404540677733,
+        "delta_mae_vs_mse": 3.813782097495007e-05,
+        "delta_proxy_utility_vs_mse": 0.0171150017883393,
+        "delta_astrolabe_full_vs_mse": 0.0101373015978488
+      }
+    ]
+  },
+  "timesfm_sanity": {
+    "source_file": "paper_artifacts/source_tables/06_modern_sanity_vs_real_best.csv",
+    "n_datasets": 4,
+    "beats_best_real_on_astrolabe": 2,
+    "beats_best_real_on_mae": 2,
+    "beats_astrolabe_datasets": [
+      "traffic",
+      "weather"
+    ],
+    "beats_mae_datasets": [
+      "traffic",
+      "weather"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+view_left,view_right,mean_abs_rank_diff,max_abs_rank_diff
+astrolabe_full,astrolabe_min,1.8181463100817938,11.0
+astrolabe_full,legacy_pointwise,2.358331035750391,25.0
+astrolabe_full,proxy_utility,2.82978931164415,23.0
+astrolabe_min,legacy_pointwise,3.355596912048525,26.0
+astrolabe_min,proxy_utility,3.3025055141990625,22.0
+legacy_pointwise,proxy_utility,4.778174110835401,28.0
